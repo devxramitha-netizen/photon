@@ -9,14 +9,22 @@ jobs:
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
-      
+
+      - name: Cache Rust dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+
       - name: Setup Rust environment
         uses: actions-rs/toolchain@v1
         with:
           toolchain: stable
           default: true
           profile: minimal
-      
+
       - name: Publish to crates.io
         uses: actions-rs/cargo@v1
         with:
